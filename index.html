@@ -1,0 +1,983 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Lounge x ScanCraft</title>
+  <meta
+    name="description"
+    content="A custom ScanCraft Precision Drop built for Gemini Lounge."
+  />
+  <style>
+    :root{
+      --bg:#050913;
+      --bg-2:#0a1220;
+      --bg-3:#111b2b;
+      --panel:rgba(255,255,255,.06);
+      --panel-2:rgba(255,255,255,.10);
+      --line:rgba(255,255,255,.10);
+      --text:#eef6ff;
+      --muted:#a4b1c3;
+      --accent:#8a7dff;
+      --accent-2:#67e7ff;
+      --accent-3:#ff7de1;
+      --glow:rgba(138,125,255,.28);
+      --good:#9effcf;
+      --shadow:0 24px 70px rgba(0,0,0,.40);
+      --radius:26px;
+      --max:1120px;
+    }*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  line-height:1.55;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(138,125,255,.22), transparent 24%),
+    radial-gradient(circle at 88% 18%, rgba(103,231,255,.16), transparent 20%),
+    radial-gradient(circle at 50% 78%, rgba(255,125,225,.08), transparent 24%),
+    linear-gradient(180deg, #040811 0%, #08111d 40%, #0b1522 100%);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(180deg, rgba(255,255,255,.4), transparent 80%);
+  z-index:0;
+}
+
+.container{
+  width:min(calc(100% - 28px), var(--max));
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+
+.hero{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:42px 0 40px;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:560px;
+  height:560px;
+  right:-140px;
+  top:-120px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(138,125,255,.18), transparent 66%);
+  pointer-events:none;
+  z-index:0;
+  animation: pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse{
+  from{transform:scale(1);opacity:.85}
+  to{transform:scale(1.08);opacity:1}
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  gap:28px;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--accent-2);
+  font-size:.9rem;
+  font-weight:800;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+
+h1{
+  margin:0 0 18px;
+  font-size:clamp(2.8rem, 6vw, 5.8rem);
+  line-height:.92;
+  letter-spacing:-.055em;
+  max-width:760px;
+}
+
+.lead{
+  margin:0;
+  max-width:680px;
+  color:var(--muted);
+  font-size:1.08rem;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:28px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 22px;
+  border-radius:999px;
+  font-weight:900;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:.22s ease;
+  min-height:54px;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#08111b;
+  box-shadow:0 14px 34px var(--glow);
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.12);
+  color:var(--text);
+}
+
+.hero-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+
+.pill{
+  padding:9px 13px;
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:#e6f8ff;
+  font-size:.84rem;
+  font-weight:700;
+}
+
+.showcase{
+  position:relative;
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:30px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.showcase::before{
+  content:"";
+  position:absolute;
+  inset:auto auto -90px -80px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,125,225,.16), transparent 70%);
+  pointer-events:none;
+}
+
+.screen{
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+  background:#09111a;
+  min-height:560px;
+}
+
+.screen-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(255,255,255,.22);
+}
+
+.screen-body{
+  padding:24px;
+  min-height:calc(560px - 45px);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(138,125,255,.22), transparent 20%),
+    radial-gradient(circle at 20% 80%, rgba(103,231,255,.14), transparent 18%),
+    linear-gradient(180deg, rgba(11,18,32,.98), rgba(7,13,23,.98));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.device{
+  width:min(100%, 290px);
+  border-radius:30px;
+  background:linear-gradient(180deg, #111c2c, #0a1320);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 26px 60px rgba(0,0,0,.35);
+  padding:14px;
+  position:relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.device-notch{
+  width:88px;
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+  margin:0 auto 14px;
+}
+
+.device-screen{
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)),
+    linear-gradient(160deg, #11192a 0%, #1a1330 45%, #0a1320 100%);
+  min-height:460px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.device-top{
+  display:grid;
+  gap:12px;
+}
+
+.mini-label{
+  display:inline-flex;
+  width:max-content;
+  padding:7px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09);
+  color:var(--accent-2);
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.03em;
+}
+
+.device h3{
+  margin:0;
+  font-size:1.55rem;
+  line-height:1.05;
+  letter-spacing:-.04em;
+}
+
+.device p{
+  margin:0;
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.score-card{
+  border-radius:20px;
+  padding:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 16px 30px rgba(0,0,0,.20);
+}
+
+.score-line{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+
+.score-line strong{
+  font-size:2.2rem;
+  line-height:1;
+  letter-spacing:-.05em;
+  color:var(--good);
+}
+
+.bar{
+  width:100%;
+  height:12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+
+.bar span{
+  display:block;
+  width:64%;
+  height:100%;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2), var(--good));
+  border-radius:999px;
+}
+
+.signal-stack{
+  display:grid;
+  gap:10px;
+}
+
+.signal{
+  border-radius:16px;
+  padding:12px 14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:#dcecff;
+  font-size:.86rem;
+  font-weight:700;
+}
+
+section{
+  padding:44px 0;
+  position:relative;
+  z-index:1;
+}
+
+.section-title{
+  margin:0 0 12px;
+  font-size:clamp(2rem, 4vw, 3.2rem);
+  line-height:1;
+  letter-spacing:-.045em;
+}
+
+.section-copy{
+  margin:0 0 26px;
+  max-width:760px;
+  color:var(--muted);
+  font-size:1.02rem;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow);
+  transition:.24s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(103,231,255,.18);
+}
+
+.label{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  color:var(--accent-2);
+  font-size:.84rem;
+  font-weight:900;
+  letter-spacing:.03em;
+}
+
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.demo-wrap{
+  display:grid;
+  grid-template-columns:1.06fr .94fr;
+  gap:18px;
+  align-items:stretch;
+}
+
+.demo-preview{
+  min-height:320px;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.10);
+  padding:24px;
+  background:
+    linear-gradient(135deg, rgba(138,125,255,.16), rgba(103,231,255,.10)),
+    rgba(255,255,255,.04);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.demo-preview h3{
+  margin:0 0 8px;
+  font-size:1.7rem;
+  letter-spacing:-.03em;
+}
+
+.demo-preview p{
+  margin:0;
+  color:rgba(255,255,255,.84);
+  max-width:460px;
+}
+
+.preview-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:end;
+  justify-content:space-between;
+}
+
+.qr-box{
+  width:136px;
+  aspect-ratio:1;
+  border-radius:18px;
+  background:
+    linear-gradient(90deg,#fff 12%,#efeaff 12% 24%,#fff 24% 36%,#efeaff 36% 48%,#fff 48% 60%,#efeaff 60% 72%,#fff 72% 84%,#efeaff 84%),
+    linear-gradient(#fff 12%,#efeaff 12% 24%,#fff 24% 36%,#efeaff 36% 48%,#fff 48% 60%,#efeaff 60% 72%,#fff 72% 84%,#efeaff 84%);
+  background-blend-mode:multiply;
+  border:8px solid #fff;
+  box-shadow:0 18px 36px rgba(0,0,0,.24);
+  animation: glowQR 4s ease-in-out infinite;
+}
+
+@keyframes glowQR{
+  0%,100%{box-shadow:0 18px 36px rgba(0,0,0,.24)}
+  50%{box-shadow:0 18px 46px rgba(138,125,255,.24)}
+}
+
+.list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:10px;
+}
+
+.list li{
+  color:var(--muted);
+  padding-left:20px;
+  position:relative;
+}
+
+.list li::before{
+  content:"•";
+  position:absolute;
+  left:0;
+  top:0;
+  color:var(--accent-2);
+  font-weight:900;
+}
+
+.score-ring-wrap{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:18px;
+  align-items:stretch;
+}
+
+.score-panel{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  justify-content:space-between;
+}
+
+.score-ring{
+  width:196px;
+  height:196px;
+  margin:0 auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:
+    conic-gradient(var(--accent) 0 64%, rgba(255,255,255,.08) 64% 100%);
+  position:relative;
+  box-shadow:0 20px 40px rgba(0,0,0,.22);
+}
+
+.score-ring::after{
+  content:"";
+  position:absolute;
+  inset:16px;
+  border-radius:50%;
+  background:#0b1320;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.score-text{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  font-size:2.3rem;
+  font-weight:900;
+  letter-spacing:-.05em;
+}
+
+.score-text small{
+  display:block;
+  font-size:.88rem;
+  color:var(--muted);
+  margin-top:4px;
+  letter-spacing:0;
+}
+
+.band-stack{
+  display:grid;
+  gap:12px;
+}
+
+.band{
+  padding:14px 16px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+}
+
+.band strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+.band span{
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.quote-box{
+  text-align:center;
+}
+
+.quote-box p{
+  margin:0 auto 12px;
+  max-width:760px;
+  font-size:1.18rem;
+  line-height:1.5;
+}
+
+.quote-source{
+  margin:0;
+  color:var(--muted);
+  font-weight:700;
+  font-size:.95rem;
+}
+
+.cta-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:32px;
+  padding:38px;
+  text-align:center;
+  background:
+    radial-gradient(circle at top right, rgba(255,125,225,.14), transparent 26%),
+    radial-gradient(circle at left center, rgba(103,231,255,.18), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+}
+
+.cta-box h2{
+  margin:0 0 12px;
+  font-size:clamp(2rem, 4vw, 3.5rem);
+  line-height:.97;
+  letter-spacing:-.045em;
+}
+
+.cta-box p{
+  margin:0 auto 24px;
+  color:var(--muted);
+  max-width:720px;
+  font-size:1.02rem;
+}
+
+.proposal-box{
+  display:grid;
+  gap:14px;
+}
+
+.proposal-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.proposal-mini{
+  border-radius:18px;
+  padding:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.proposal-mini strong{
+  display:block;
+  margin-bottom:8px;
+}
+
+.footer{
+  padding:20px 0 34px;
+  color:var(--muted);
+  text-align:center;
+  font-size:.92rem;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media (max-width: 1040px){
+  .hero-grid,
+  .demo-wrap,
+  .score-ring-wrap,
+  .grid-3,
+  .grid-2,
+  .proposal-row{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 720px){
+  .container{width:min(calc(100% - 20px), var(--max))}
+  .hero{padding-top:36px}
+  .hero-actions,
+  .preview-actions{
+    flex-direction:column;
+  }
+  .btn{
+    width:100%;
+  }
+  .card,
+  .showcase,
+  .cta-box{
+    padding:20px;
+  }
+  .screen{
+    min-height:520px;
+  }
+  .screen-body{
+    min-height:calc(520px - 45px);
+    padding:18px;
+  }
+  .device{
+    width:100%;
+  }
+  .score-ring{
+    width:172px;
+    height:172px;
+  }
+}
+
+  </style>
+</head>
+<body>  <header class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">ScanCraft Precision Drop · Built specifically for Gemini Lounge</div>
+        <h1>This Was Built With Gemini Lounge In Mind.</h1>
+        <p class="lead">
+          Gemini already has atmosphere. What’s missing is the digital extension of that feeling.
+          ScanCraft builds QR-powered experience layers that carry the vibe forward, sharpen the brand,
+          and turn real-world interaction into follow-through.
+        </p>    <div class="hero-actions">
+      <a href="#experience" class="btn btn-primary">See What We Built</a>
+      <a href="#score" class="btn btn-secondary">View Gemini Score</a>
+    </div>
+
+    <div class="hero-pills">
+      <span class="pill">Custom Drop</span>
+      <span class="pill">Built For Gemini</span>
+      <span class="pill">Live Demo Included</span>
+      <span class="pill">Proposal Ready</span>
+    </div>
+  </div>
+
+  <div class="showcase reveal">
+    <div class="screen">
+      <div class="screen-top">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="screen-body">
+        <div class="device">
+          <div class="device-notch"></div>
+          <div class="device-screen">
+            <div class="device-top">
+              <span class="mini-label">Gemini Lounge · Precision Drop</span>
+              <h3>Digital atmosphere that begins after one scan.</h3>
+              <p>
+                A stronger vibe system. A cleaner customer-facing digital layer.
+                A more modern way to hold attention.
+              </p>
+            </div>
+
+            <div class="score-card">
+              <div class="score-line">
+                <div>
+                  <small style="display:block;color:var(--muted);font-weight:700;margin-bottom:4px;">ScanCraft Score</small>
+                  <strong>6.4 / 10</strong>
+                </div>
+                <div style="color:var(--muted);font-size:.86rem;font-weight:700;text-align:right;">
+                  high upside<br />potential
+                </div>
+              </div>
+              <div class="bar"><span></span></div>
+            </div>
+
+            <div class="signal-stack">
+              <div class="signal">Strong physical vibe already exists</div>
+              <div class="signal">No digital follow-through after interaction</div>
+              <div class="signal">High opportunity for event, loyalty, and brand amplification</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </header>  <section id="experience" class="reveal">
+    <div class="container">
+      <h2 class="section-title">What This Could Feel Like</h2>
+      <p class="section-copy">
+        The goal is not just to “have a site.” The goal is for someone to scan and immediately feel
+        a cleaner, more intentional extension of Gemini Lounge.
+      </p>  <div class="card demo-wrap">
+    <div class="demo-preview">
+      <div>
+        <div class="label">Live Experience Path</div>
+        <h3>Not just information. A continuation of the vibe.</h3>
+        <p>
+          Imagine each table, counter, or promo card opening into a Gemini experience:
+          vibe, events, social energy, signature feel, and a clear next action.
+        </p>
+      </div>
+
+      <div class="preview-actions">
+        <div class="qr-box"></div>
+        <a href="https://jessepinkman519-dev.github.io/scancraft-site/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View ScanCraft System</a>
+      </div>
+    </div>
+
+    <div class="card" style="background:rgba(255,255,255,.03); box-shadow:none;">
+      <div class="label">What a Gemini build could include</div>
+      <ul class="list">
+        <li>Event promo layer that feels elevated instead of generic</li>
+        <li>QR-linked table or card experience built around the lounge vibe</li>
+        <li>Instagram and social proof integration</li>
+        <li>Signature drinks, featured nights, or spotlight sections</li>
+        <li>Mobile-first CTA path for interest, booking, or follow-through</li>
+        <li>Stronger digital identity after the in-person interaction ends</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  </section>  <section id="score" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Gemini Lounge · ScanCraft Score</h2>
+      <p class="section-copy">
+        Gemini already has presence. The opportunity is not creating a vibe from nothing — it is
+        extending and amplifying the one already there.
+      </p>  <div class="score-ring-wrap">
+    <div class="card score-panel">
+      <div>
+        <div class="label">Current Opportunity Score</div>
+        <div class="score-ring">
+          <div class="score-text">6.4<small>/ 10 potential</small></div>
+        </div>
+      </div>
+
+      <div class="band-stack">
+        <div class="band">
+          <strong>Strength</strong>
+          <span>Physical atmosphere is already doing real work.</span>
+        </div>
+        <div class="band">
+          <strong>Gap</strong>
+          <span>The feeling stops too early. There is no real digital continuation of the experience.</span>
+        </div>
+        <div class="band">
+          <strong>Potential</strong>
+          <span>A strong ScanCraft layer could move Gemini into a much sharper customer-facing position.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Primary missed leverage points</div>
+      <ul class="list">
+        <li>No QR-based digital extension of the in-person vibe</li>
+        <li>No immediate event, promo, or featured-night experience path</li>
+        <li>No stronger digital memory after the customer leaves the space</li>
+        <li>No clear conversion layer tied to tables, cards, or physical touchpoints</li>
+        <li>No custom customer journey from curiosity → engagement → action</li>
+      </ul>
+
+      <div style="height:18px;"></div>
+
+      <div class="label">What changes with ScanCraft</div>
+      <ul class="list">
+        <li>Each scan becomes a branded experience instead of a dead end</li>
+        <li>The vibe becomes portable, shareable, and easier to return to</li>
+        <li>Gemini gains a sharper digital identity without losing the mystery</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  </section>  <section class="reveal">
+    <div class="container">
+      <div class="card quote-box">
+        <div class="label">Core Observation</div>
+        <p>
+          Gemini Lounge does not need more noise. It needs a better continuation of what already makes it feel worth remembering.
+        </p>
+        <p class="quote-source">ScanCraft T.A.S. Insight</p>
+      </div>
+    </div>
+  </section>  <section class="reveal">
+    <div class="container">
+      <h2 class="section-title">What A Gemini Upgrade Could Do</h2>
+      <p class="section-copy">
+        This is where the concept turns practical. The right digital layer does not replace the space —
+        it gives the space a second life after the first impression.
+      </p>  <div class="grid-3">
+    <div class="card">
+      <div class="label">Events</div>
+      <h3 style="margin:0 0 8px;">Promote nights with more energy</h3>
+      <p style="margin:0;color:var(--muted);">
+        Featured nights, announcements, specials, or experiences can live in a cleaner, higher-impact format.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="label">Atmosphere</div>
+      <h3 style="margin:0 0 8px;">Extend the feeling digitally</h3>
+      <p style="margin:0;color:var(--muted);">
+        The customer gets more than information — they get a continuation of the Gemini identity.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="label">Action</div>
+      <h3 style="margin:0 0 8px;">Give curiosity a path</h3>
+      <p style="margin:0;color:var(--muted);">
+        Follow, return, inquire, book, engage — the digital layer gives attention somewhere intentional to go.
+      </p>
+    </div>
+  </div>
+</div>
+
+  </section>  <section id="proposal" class="reveal">
+    <div class="container">
+      <h2 class="section-title">If Gemini Wanted This Built</h2>
+      <p class="section-copy">
+        This is the simple version. Not a massive rebuild. Just a sharp experience layer built around the space.
+      </p>  <div class="card proposal-box">
+    <div class="label">Suggested Build Direction</div>
+
+    <div class="proposal-row">
+      <div class="proposal-mini">
+        <strong>Core Deliverable</strong>
+        <div style="color:var(--muted);">
+          Custom Gemini Lounge ScanCraft experience page with mobile-first design, vibe-forward sections,
+          event support, and customer action path.
+        </div>
+      </div>
+
+      <div class="proposal-mini">
+        <strong>Physical Entry Points</strong>
+        <div style="color:var(--muted);">
+          QR on table cards, promo cards, bar signage, event drops, or curated customer-facing print pieces.
+        </div>
+      </div>
+    </div>
+
+    <div class="proposal-row">
+      <div class="proposal-mini">
+        <strong>Best First Version</strong>
+        <div style="color:var(--muted);">
+          Branded single-page experience with event hooks, social integration, atmosphere copy, and CTA.
+        </div>
+      </div>
+
+      <div class="proposal-mini">
+        <strong>Use Case</strong>
+        <div style="color:var(--muted);">
+          Stronger lounge identity, cleaner event promotion, more memorable customer interaction, better follow-through.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </section>  <section class="reveal">
+    <div class="container">
+      <div class="cta-box">
+        <div class="label">Decision Point</div>
+        <h2>Want This For Gemini Lounge?</h2>
+        <p>
+          If yes, the next move is simple: we build the actual Gemini ScanCraft layer
+          and turn the vibe into something people can scan, feel, and remember.
+        </p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <a href="mailto:hiddenleverage.ai@gmail.com?subject=I%20Want%20ScanCraft%20For%20Gemini%20Lounge" class="btn btn-primary">Yes — I Want This For Gemini</a>
+          <a href="https://jessepinkman519-dev.github.io/scancraft-site/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View ScanCraft First</a>
+        </div>
+      </div>
+    </div>
+  </section>  <div class="footer">
+    <div class="container">
+      Gemini Lounge Precision Drop · Built by ScanCraft
+    </div>
+  </div>  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => io.observe(el));
+  </script></body>
+</html>
